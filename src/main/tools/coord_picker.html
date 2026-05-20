@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Floorplan Coordinate Picker</title>
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif;padding:16px}
+    img{max-width:90vw;height:auto;border:1px solid #ccc}
+    #info{margin-top:8px}
+    #snippet{width:100%;height:80px}
+  </style>
+</head>
+<body>
+  <h2>Floorplan Coordinate Picker</h2>
+  <p>Select a floorplan below, click the image to get pixel coordinates (from top-left).</p>
+  <label>Floorplan:
+    <select id="planSelect"></select>
+  </label>
+  <div>
+    <img id="planImage" src="../img/MAPUA/floorplans/floor2.png" alt="floorplan">
+  </div>
+  <div id="info">Click coordinates: <b id="coords">-</b></div>
+  <div style="margin-top:8px">
+    <label>Description: <input id="desc" style="width:50%"></label>
+    <button id="gen">Generate config snippet</button>
+  </div>
+  <textarea id="snippet" readonly placeholder="Config snippet will appear here"></textarea>
+
+  <script>
+    const plans = [
+      {name:'Ground', file:'ground.png', floor:0},
+      {name:'1st Floor', file:'floor1.png', floor:1},
+      {name:'2nd Floor', file:'floor2.png', floor:2},
+      {name:'3rd Floor', file:'floor3.png', floor:3},
+      {name:'4th Floor', file:'floor4.png', floor:4},
+      {name:'5th Floor', file:'floor5.png', floor:5},
+      {name:'6th Floor', file:'floor6.png', floor:6}
+    ];
+
+    const select = document.getElementById('planSelect');
+    const img = document.getElementById('planImage');
+    const coordsEl = document.getElementById('coords');
+    const desc = document.getElementById('desc');
+    const gen = document.getElementById('gen');
+    const snippet = document.getElementById('snippet');
+
+    plans.forEach(p=>{
+      const o = document.createElement('option'); o.value = p.file; o.textContent = p.name + ' ('+p.file+')'; select.appendChild(o);
+    });
+
+    select.addEventListener('change', ()=>{ img.src = '../img/MAPUA/floorplans/'+select.value; snippet.value=''; coordsEl.textContent='-'; });
+
+    img.addEventListener('click',(e)=>{
+      // calculate coordinates relative to image's natural size
+      const rect = img.getBoundingClientRect();
+      const x = Math.round((e.clientX - rect.left) * (img.naturalWidth / rect.width));
+      const y = Math.round((e.clientY - rect.top) * (img.naturalHeight / rect.height));
+      coordsEl.textContent = x+','+y;
+      snippet.value = `{
+  id: 'img_XXX',
+  image_url: '/img/MAPUA/locations/REPLACE.jpg',
+  floor_plan_url: '/img/MAPUA/floorplans/${select.value}',
+  floor: ${plans.find(p=>p.file===select.value).floor},
+  true_x: ${x},
+  true_y: ${y},
+  description: '${desc.value || 'Description here'}'
+}`;
+    });
+
+    gen.addEventListener('click',()=>{
+      // just copy existing snippet if any
+      snippet.select();
+      document.execCommand('copy');
+      gen.textContent='Copied';
+      setTimeout(()=>gen.textContent='Generate config snippet',1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<div id="MAPUA-game" class="MAPUA-game" style="display: none;">
+	<div class="MAPUA-game__header">
+		<h2 class="MAPUA-game__title">MAPUA Building</h2>
+		<div class="MAPUA-game__round">Round <span id="MAPUA-round-num">1</span>/10</div>
+		<div class="MAPUA-game__score">Score: <span id="MAPUA-score">0</span></div>
+	</div>
+
+	<!-- Floor Guess Screen -->
+	<div id="MAPUA-guess-screen" class="MAPUA-guess-screen">
+		<div class="MAPUA-guess__container">
+			<div class="MAPUA-guess__image-wrapper">
+				<img id="MAPUA-guess-img" class="MAPUA-guess__image" src="" alt="Building floor photo">
+			</div>
+
+			<div class="MAPUA-guess__content">
+				<h3 class="MAPUA-guess__question">Which floor is this?</h3>
+				
+				<div class="MAPUA-guess__buttons">
+					<button class="MAPUA-floor-btn" data-floor="0">Ground Floor</button>
+					<button class="MAPUA-floor-btn" data-floor="1">1st Floor</button>
+					<button class="MAPUA-floor-btn" data-floor="2">2nd Floor</button>
+					<button class="MAPUA-floor-btn" data-floor="3">3rd Floor</button>
+					<button class="MAPUA-floor-btn" data-floor="4">4th Floor</button>
+					<button class="MAPUA-floor-btn" data-floor="5">5th Floor</button>
+					<button class="MAPUA-floor-btn" data-floor="6">6th Floor</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Map Pinpointing Screen -->
+	<div id="MAPUA-map-screen" class="MAPUA-map-screen" style="display: none;">
+		<div class="MAPUA-map__container">
+			<h3 class="MAPUA-map__title">Pinpoint your exact location</h3>
+			
+			<div class="MAPUA-map__wrapper">
+				<img id="MAPUA-floor-plan" class="MAPUA-map__image" src="" alt="Floor plan">
+				<div id="MAPUA-pin-marker" class="MAPUA-map__pin MAPUA-map__pin--user"></div>
+				<div id="MAPUA-actual-marker" class="MAPUA-map__pin MAPUA-map__pin--actual" style="display: none;"></div>
+			</div>
+
+			<button id="MAPUA-submit-pin" class="MAPUA-map__submit-btn">Submit Guess</button>
+		</div>
+	</div>
+
+	<!-- Results Screen -->
+	<div id="MAPUA-results-screen" class="MAPUA-results-screen" style="display: none;">
+		<div class="MAPUA-results__container">
+			<h2 class="MAPUA-results__title" id="MAPUA-result-title">Result</h2>
+			
+			<div class="MAPUA-results__content">
+				<div class="MAPUA-results__distance">
+					Distance: <span id="MAPUA-result-distance">0</span>m
+				</div>
+				<div class="MAPUA-results__accuracy">
+					Accuracy: <span id="MAPUA-result-accuracy">0</span>%
+				</div>
+				<div class="MAPUA-results__points">
+					Points: <span id="MAPUA-result-points">0</span>
+				</div>
+			</div>
+
+			<button id="MAPUA-next-round-btn" class="MAPUA-results__next-btn">Next Round</button>
+		</div>
+	</div>
+
+	<!-- Game Over Screen -->
+	<div id="MAPUA-gameover-screen" class="MAPUA-gameover-screen" style="display: none;">
+		<div class="MAPUA-gameover__container">
+			<h2 class="MAPUA-gameover__title">Game Over</h2>
+			
+			<div class="MAPUA-gameover__content">
+				<p class="MAPUA-gameover__wrong">Wrong floor!</p>
+				<div class="MAPUA-gameover__score">Final Score: <span id="MAPUA-final-score">0</span></div>
+			</div>
+
+			<div class="MAPUA-gameover__form">
+				<input id="MAPUA-player-name" type="text" class="MAPUA-gameover__input" placeholder="Enter your name" maxlength="20">
+				<button id="MAPUA-save-score-btn" class="MAPUA-gameover__save-btn">Save Score</button>
+			</div>
+
+			<button id="MAPUA-return-menu-btn" class="MAPUA-gameover__menu-btn">Return to Menu</button>
+		</div>
+	</div>
+</div>
+

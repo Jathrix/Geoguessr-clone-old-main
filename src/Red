@@ -1,0 +1,20 @@
+// TEMPORARY ADMIN SCRIPT - Delete before publishing the game!
+window.mapMyCoordinates = function(event) {
+    const img = event.target;
+    const rect = img.getBoundingClientRect();
+    
+    // Calculate where the click happened inside the image border
+    const clickX = event.clientX - rect.left;
+    const clickY = event.clientY - rect.top;
+
+    // Calculate the scale difference
+    const scaleX = img.naturalWidth / rect.width;
+    const scaleY = img.naturalHeight / rect.height;
+
+    // Multiply to get the TRUE MS Paint coordinates
+    const trueX = Math.round(clickX * scaleX);
+    const trueY = Math.round(clickY * scaleY);
+
+    // Print it to the console with big green text so it's easy to see
+    console.log(`%c📍 COPY THIS: { true_x: ${trueX}, true_y: ${trueY} }`, 'color: #00ff00; font-size: 16px; font-weight: bold;');
+};
